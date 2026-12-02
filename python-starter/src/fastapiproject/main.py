@@ -2,6 +2,7 @@
 from fastapi import FastAPI
 from .routers.customer_router import router as customer_router  # Import the customer router
 from .routers.product_router import router as product_router  # Import the product router
+from .routers.search_router import router as search_router  # Import the product router
 from fastapi.middleware.cors import CORSMiddleware
 
 
@@ -22,3 +23,4 @@ app.add_middleware(
 # Include the customer and product routers
 app.include_router(customer_router)
 app.include_router(product_router)
+app.include_router(search_router)
