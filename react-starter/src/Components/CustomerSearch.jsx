@@ -1,7 +1,5 @@
 import { useState } from "react";
 
-const creditedSources = [
-];
 
 const getDomain = (enquiry) => {
   const value = enquiry.trim();
@@ -31,27 +29,12 @@ const CustomerSearch = () => {
       });
       return;
     }
-
-    const source = creditedSources.find((item) =>
-      item.domains.some(
-        (creditedDomain) =>
-          domain === creditedDomain || domain.endsWith(`.${creditedDomain}`)
-      )
-    );
-
-    setResult({
-      website: domain,
-      status: source ? "Credible" : "Not verified",
-      detail: source
-        ? `Matched ${source.name}, a credited source.`
-        : "Not found in the list of credited sources.",
-    });
   };
 
   return (
     <div className="table-wrapper">
       <h2>Website Credibility Check</h2>
-      <p>Enter a website address to check it against the credited-source list.</p>
+      <p>Enter a website address to check it against the credited-source.</p>
       <form onSubmit={handleCheck}>
         <fieldset>
           <legend>Website enquiry</legend>

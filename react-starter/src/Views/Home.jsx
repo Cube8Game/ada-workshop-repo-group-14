@@ -90,6 +90,12 @@ const Home = () => {
           onClick={() => navigate("/workshop")}
           style={{ marginLeft: "10px" }}
         />
+        <p>Check if a source is creditable</p>
+        <Button
+          label="Link to Search Page"
+          onClick={() => navigate("/search")}
+          style={{ marginLeft: "10px" }}
+        />
       </Card>
     </div>
   );
