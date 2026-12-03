@@ -19,7 +19,7 @@ const CustomerSearch = () => {
       setResult({
         website: enquiry.trim(),
         status: "Invalid",
-        detail: "Enter a valid website address.",
+        detail: "Enter a valid domain name.",
       });
       return;
     } else {
@@ -35,21 +35,21 @@ const CustomerSearch = () => {
           setResult({
             website: enquiry.trim(),
             status: "Very trustworthy",
-            detail: "This website uses reliable sources and is validated by third parties.",
+            detail: "Uses reliable sources and validated by third parties.",
           });
 
         } else if (trust === 2) {
           setResult({
             website: enquiry.trim(),
             status: "Unknown",
-            detail: "We cannot determine the reliability of this website without more information.",
+            detail: "We cannot determine the reliability without more information.",
           });
 
         } else if (trust === 3) {
           setResult({
             website: enquiry.trim(),
             status: "Untrustworthy",
-            detail: "This URL is untrustworthy. Do not take any information obtained from here at face value.",
+            detail: "Do not take any information here at face value.",
           });
 
         } else {
@@ -77,7 +77,7 @@ const CustomerSearch = () => {
           <input
             id="website-enquiry"
             type="text"
-            placeholder="Enter a website address"
+            placeholder="Enter a domain name"
             value={enquiry}
             onChange={(event) => setEnquiry(event.target.value)}
           />
