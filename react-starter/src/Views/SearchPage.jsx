@@ -5,7 +5,7 @@ const SearchPage = () => {
     <div style={{ width: "100%" }}>
       <h1>Credible Website Check</h1>
       <p>Check a website against a maintained list of credited sources.</p>
-      <CustomerSearch />
+      <CustomerSearch/>
     </div>
   );
 };
