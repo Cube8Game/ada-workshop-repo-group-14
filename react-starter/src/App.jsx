@@ -6,6 +6,7 @@ import "./App.css";
 import Home from "./Views/Home";
 import Workshop from "./Views/Workshop";
 import BlankPage from "./Views/BlankPage";
+import SearchPage from "./Views/SearchPage";
 
 const App = () => (
   /* Router allows us to route between different pages */
@@ -33,6 +34,7 @@ const App = () => (
           <Route path="/" element={<Home />} />
           <Route path="/workshop" element={<Workshop />} />
           <Route path="/blankPage" element={<BlankPage />} />
+          <Route path="/search" element={<SearchPage />} />
           {/* Add another route here... 
            <Route path="/workshop" element={<Customers />} />
           */}
