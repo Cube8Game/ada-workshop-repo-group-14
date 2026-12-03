@@ -4,20 +4,14 @@ import { useState } from "react";
 const getDomain = (enquiry) => {
   const value = enquiry.trim();
   if (!value) return "";
-
-  try {
-    const url = new URL(value.includes("://") ? value : `https://${value}`);
-    return url.hostname.toLowerCase().replace(/^www\./, "");
-  } catch {
-    return "";
-  }
+  return value;
 };
 
 const CustomerSearch = () => {
   const [enquiry, setEnquiry] = useState("");
   const [result, setResult] = useState(null);
 
-  const handleCheck = (event) => {
+  const handleCheck = async (event) => {
     event.preventDefault();
     const domain = getDomain(enquiry);
 
@@ -28,6 +22,47 @@ const CustomerSearch = () => {
         detail: "Enter a valid website address.",
       });
       return;
+    } else {
+      try {
+        const response = await fetch(
+          `http://localhost:8080/?q=${encodeURIComponent(domain)}`
+        );
+
+        const data = await response.json();
+        const trust = Number(data.result?.trust);
+
+        if (trust === 1) {
+          setResult({
+            website: enquiry.trim(),
+            status: "Very trustworthy",
+            detail: "This website uses reliable sources and is validated by third parties.",
+          });
+
+        } else if (trust === 2) {
+          setResult({
+            website: enquiry.trim(),
+            status: "Unknown",
+            detail: "We cannot determine the reliability of this website without more information.",
+          });
+
+        } else if (trust === 3) {
+          setResult({
+            website: enquiry.trim(),
+            status: "Untrustworthy",
+            detail: "This URL is untrustworthy. Do not take any information obtained from here at face value.",
+          });
+
+        } else {
+          setResult({
+            website: enquiry.trim(),
+            status: "Invalid",
+            detail: "Error.",
+          });
+        }
+
+      } catch (error) {
+        console.error("API request failed:", error);
+      }
     }
   };
 
